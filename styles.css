@@ -1,0 +1,242 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+body {
+    background: #f3f4f6;
+    padding: 20px;
+}
+
+.app-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    color: #1f2937;
+    margin-bottom: 20px;
+}
+
+/* проекты */
+.add-project {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.add-project input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+    font-size: 1rem;
+}
+
+.add-project button, .back-btn {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 0 24px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.add-project button:hover, .back-btn:hover {
+    background: #2563eb;
+}
+
+.projects-list {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.project-card {
+    background: white;
+    border-radius: 20px;
+    padding: 16px 20px;
+    width: 220px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.2s;
+}
+
+.project-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.project-name {
+    font-weight: 600;
+    cursor: pointer;
+    color: #2563eb;
+}
+
+.delete-project {
+    background: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+/* панель проекта */
+.project-panel {
+    margin-top: 20px;
+    background: white;
+    border-radius: 24px;
+    padding: 20px;
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.upload-area {
+    border: 2px dashed #9ca3af;
+    border-radius: 20px;
+    padding: 32px;
+    text-align: center;
+    margin-bottom: 24px;
+    background: #f9fafb;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.upload-area.drag-over {
+    background: #e0f2fe;
+    border-color: #3b82f6;
+}
+
+.browse-link {
+    color: #3b82f6;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+#fileInput {
+    display: none;
+}
+
+.images-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 20px;
+}
+
+.image-card {
+    position: relative;
+    background: #f9fafb;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.image-card img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    display: block;
+    cursor: pointer;
+}
+
+.delete-image {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(0,0,0,0.6);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* модалка аннотатора */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 28px;
+    max-width: 90vw;
+    max-height: 90vh;
+    overflow: auto;
+    padding: 20px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.close-modal {
+    font-size: 28px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.canvas-container {
+    display: flex;
+    justify-content: center;
+    overflow: auto;
+    max-height: 70vh;
+}
+
+#annotationCanvas {
+    max-width: 100%;
+    max-height: 70vh;
+    object-fit: contain;
+    border: 1px solid #ccc;
+    cursor: crosshair;
+}
+
+.bbox-info {
+    margin-top: 12px;
+    background: #f1f5f9;
+    padding: 8px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+}
+
+.hidden {
+    display: none;
+}
+
+@media (max-width: 700px) {
+    .project-card {
+        width: 100%;
+    }
+    .modal-content {
+        width: 95vw;
+    }
+}

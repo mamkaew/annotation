@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Аннотатор проектов</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-container">
+    <header>
+        <h1>Управление проектами</h1>
+    </header>
+
+    <div class="projects-section">
+        <div class="add-project">
+            <input type="text" id="projectNameInput" placeholder="Название проекта...">
+            <button id="createProjectBtn">➕ Создать проект</button>
+        </div>
+        <div id="projectsList" class="projects-list"></div>
+    </div>
+
+    <div id="projectPanel" class="project-panel hidden">
+        <div class="panel-header">
+            <button id="backToProjectsBtn" class="back-btn">← Назад к проектам</button>
+            <h2 id="currentProjectTitle"></h2>
+        </div>
+        <div class="upload-area" id="uploadArea">
+            <p>Перетащите изображения или <span class="browse-link">выберите файлы</span></p>
+            <input type="file" id="fileInput" multiple accept="image/jpeg,image/png,image/jpg,image/webp">
+        </div>
+        <div id="imagesGrid" class="images-grid"></div>
+    </div>
+
+    <div id="annotatorModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Редактор аннотаций</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="canvas-container">
+                <canvas id="annotationCanvas"></canvas>
+            </div>
+            <div class="annotation-tools">
+                <p>Рисуйте прямоугольники на изображении (зажмите мышь и тяните).</p>
+                <div id="bboxInfo" class="bbox-info"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
